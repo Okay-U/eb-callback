@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<!-- The address carries a one-time code. Never pass it on as a referrer. -->
+<meta name="referrer" content="no-referrer">
+<title>Zurück zur App</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --ground: #F7F8F4;
+    --ink: #1F231E;
+    --secondary: #5B6058;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101613;
+      --ink: #EEF2EA;
+      --secondary: #9BA69C;
+    }
+  }
+  html, body { height: 100%; margin: 0; }
+  body {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 24px;
+    background: var(--ground);
+    color: var(--ink);
+    font: 17px/1.4 -apple-system, system-ui, sans-serif;
+  }
+  h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.15; letter-spacing: -0.02em; }
+  p { margin: 0; max-width: 34em; color: var(--secondary); }
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 360px;
+    min-height: 52px;
+    margin-top: 24px;
+    border-radius: 26px;
+    background: var(--ink);
+    color: var(--ground);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<h1 id="title">Zurück zur App</h1>
+<p id="text">Falls die App nicht von selbst aufgeht, tippe auf den Knopf.</p>
+<a id="open" href="financehub://eb-callback">App öffnen</a>
+<noscript><p>Diese Seite braucht JavaScript, um zurück in die App zu leiten.</p></noscript>
+<script>
+  // Hands the bank's answer (code and state, or an error) to the app.
+  // Nothing is stored here and nothing is sent anywhere else.
+  const APP_CALLBACK = 'financehub://eb-callback';
+  const query = window.location.search;
+
+  if (query.length > 1) {
+    const target = APP_CALLBACK + query;
+    document.getElementById('open').href = target;
+    // Take the code out of the address bar and the history before leaving.
+    window.history.replaceState(null, '', window.location.pathname);
+    window.location.replace(target);
+  } else {
+    document.getElementById('title').textContent = 'Hier gibt es nichts zu tun';
+    document.getElementById('text').textContent = 'Diese Seite leitet nach einer Bankfreigabe zurück in die App.';
+    document.getElementById('open').hidden = true;
+  }
+</script>
+</body>
+</html>
